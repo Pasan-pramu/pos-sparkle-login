@@ -80,15 +80,15 @@ const Payroll = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[hsl(220_40%_4%)]">
+    <div className="flex min-h-screen bg-pos-page">
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
 
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-[hsl(220_45%_8%)] border-b border-[hsl(216_44%_24%)] px-4 lg:px-6 h-14 flex items-center gap-3">
-          <h1 className="text-white text-lg font-bold hidden sm:block">Payroll Management</h1>
+        <header className="sticky top-0 z-30 bg-pos-topbar border-b border-pos-border px-4 lg:px-6 h-14 flex items-center gap-3 shadow-sm dark:shadow-none">
+          <h1 className="text-pos-text text-lg font-bold hidden sm:block">Payroll Management</h1>
 
           {/* Month nav */}
           <div className="flex items-center gap-1 ml-0 sm:ml-4">

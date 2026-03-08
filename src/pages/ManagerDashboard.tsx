@@ -52,7 +52,7 @@ const ManagerDashboard = () => {
   ];
 
   return (
-    <div className="flex min-h-screen bg-[hsl(220_40%_6%)]">
+    <div className="flex min-h-screen bg-pos-page">
       <div className="hidden md:block">
         <ManagerSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>

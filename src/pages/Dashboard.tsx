@@ -11,7 +11,7 @@ const Dashboard = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[hsl(220_40%_6%)]">
+    <div className="flex min-h-screen bg-pos-page">
       {/* Desktop Sidebar */}
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />

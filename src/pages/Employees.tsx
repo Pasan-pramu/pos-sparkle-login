@@ -45,16 +45,16 @@ const Employees = () => {
   ];
 
   return (
-    <div className="flex min-h-screen bg-[hsl(220_40%_6%)]">
+    <div className="flex min-h-screen bg-pos-page">
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
 
       <div className="flex-1 flex flex-col min-h-screen pb-16 md:pb-0">
         {/* Top Bar */}
-        <div className="bg-[hsl(220_44%_8%)] border-b border-[hsl(216_44%_24%)] px-4 lg:px-6 py-4">
+        <div className="bg-pos-topbar border-b border-pos-border px-4 lg:px-6 py-4 shadow-sm dark:shadow-none">
           <div className="flex flex-col lg:flex-row lg:items-center gap-4">
-            <h1 className="text-white text-xl font-bold">Employee Management</h1>
+            <h1 className="text-pos-text text-xl font-bold">Employee Management</h1>
 
             <div className="flex-1 flex flex-wrap items-center gap-3 lg:justify-end">
               {/* Search */}

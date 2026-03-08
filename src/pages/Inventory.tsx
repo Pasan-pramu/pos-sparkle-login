@@ -23,7 +23,7 @@ const Inventory = () => {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <div className="flex min-h-screen bg-[hsl(220_40%_6%)]">
+    <div className="flex min-h-screen bg-pos-page">
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
