@@ -75,7 +75,7 @@ const Settings = () => {
           </div>
 
           {/* Desktop: side menu */}
-          <div className="hidden md:flex flex-col w-[220px] shrink-0 bg-[hsl(220_40%_8%)] border-r border-[hsl(216_44%_24%)] p-3 overflow-y-auto">
+          <div className="hidden md:flex flex-col w-[220px] shrink-0 bg-pos-bg border-r border-pos-border p-3 overflow-y-auto">
             <p className="text-pos-muted text-[10px] font-semibold uppercase tracking-wider mb-3 px-2">Settings</p>
             <nav className="space-y-0.5">
               {menuItems.map(item => (
