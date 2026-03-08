@@ -181,8 +181,8 @@ const SalaryManagement = () => {
         <header className="sticky top-0 z-30 bg-pos-topbar border-b border-pos-border px-4 lg:px-6 py-3 shadow-sm dark:shadow-none">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex-1 min-w-0">
-              <h1 className="text-white text-lg font-bold">Salary & Compensation</h1>
-              <p className="text-[hsl(215_20%_65%)] text-xs">Manage employee salaries, bonuses, and deductions</p>
+              <h1 className="text-pos-text text-lg font-bold">Salary & Compensation</h1>
+              <p className="text-pos-muted text-xs">Manage employee salaries, bonuses, and deductions</p>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">

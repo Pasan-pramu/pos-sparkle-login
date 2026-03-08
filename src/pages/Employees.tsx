@@ -54,7 +54,7 @@ const Employees = () => {
         {/* Top Bar */}
         <div className="bg-pos-topbar border-b border-pos-border px-4 lg:px-6 py-4 shadow-sm dark:shadow-none">
           <div className="flex flex-col lg:flex-row lg:items-center gap-4">
-            <h1 className="text-white text-xl font-bold">Employee Management</h1>
+            <h1 className="text-pos-text text-xl font-bold">Employee Management</h1>
 
             <div className="flex-1 flex flex-wrap items-center gap-3 lg:justify-end">
               {/* Search */}

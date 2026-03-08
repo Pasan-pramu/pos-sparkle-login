@@ -88,7 +88,7 @@ const Payroll = () => {
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
         <header className="sticky top-0 z-30 bg-pos-topbar border-b border-pos-border px-4 lg:px-6 h-14 flex items-center gap-3 shadow-sm dark:shadow-none">
-          <h1 className="text-white text-lg font-bold hidden sm:block">Payroll Management</h1>
+          <h1 className="text-pos-text text-lg font-bold hidden sm:block">Payroll Management</h1>
 
           {/* Month nav */}
           <div className="flex items-center gap-1 ml-0 sm:ml-4">
