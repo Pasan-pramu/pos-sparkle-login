@@ -20,6 +20,7 @@ import ShiftClose from "./pages/ShiftClose";
 import AccountantDashboard from "./pages/AccountantDashboard";
 import Payroll from "./pages/Payroll";
 import Notifications from "./pages/Notifications";
+import UserAccounts from "./pages/UserAccounts";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -48,6 +49,7 @@ const App = () => (
           <Route path="/accountant" element={<AccountantDashboard />} />
           <Route path="/payroll" element={<Payroll />} />
           <Route path="/notifications" element={<Notifications />} />
+          <Route path="/user-accounts" element={<UserAccounts />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
