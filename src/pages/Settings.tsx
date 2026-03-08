@@ -85,8 +85,8 @@ const Settings = () => {
                   className={cn(
                     "w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors relative",
                     activeSection === item.id
-                      ? "bg-pos-card text-white"
-                      : "text-gray-500 hover:bg-pos-card/50 hover:text-gray-300"
+                      ? "bg-pos-card text-pos-text"
+                      : "text-pos-text-secondary hover:bg-pos-hover hover:text-pos-text"
                   )}
                 >
                   {activeSection === item.id && (
