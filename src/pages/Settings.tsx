@@ -62,7 +62,7 @@ const Settings = () => {
                   "flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs whitespace-nowrap transition-colors shrink-0",
                   activeSection === item.id
                     ? "bg-pos-accent text-white"
-                    : "text-gray-500 hover:text-gray-300 bg-pos-card"
+                    : "text-pos-text-secondary hover:text-pos-text bg-pos-card"
                 )}
               >
                 <item.icon size={14} />
