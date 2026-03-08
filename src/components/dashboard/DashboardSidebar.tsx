@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Monitor, Package, ArrowLeftRight,
   FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight
@@ -5,8 +6,8 @@ import {
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { icon: LayoutDashboard, label: "Dashboard", active: true },
-  { icon: Monitor, label: "POS Terminal" },
+  { icon: LayoutDashboard, label: "Dashboard", active: true, path: "/dashboard" },
+  { icon: Monitor, label: "POS Terminal", path: "/pos" },
   { icon: Package, label: "Inventory" },
   { icon: ArrowLeftRight, label: "Stock Transfers" },
   { icon: FileText, label: "Invoices" },
@@ -21,6 +22,7 @@ interface Props {
 }
 
 const DashboardSidebar = ({ collapsed, onToggle }: Props) => {
+  const navigate = useNavigate();
   return (
     <div
       className={cn(
@@ -46,6 +48,7 @@ const DashboardSidebar = ({ collapsed, onToggle }: Props) => {
         {navItems.map((item) => (
           <button
             key={item.label}
+            onClick={() => item.path && navigate(item.path)}
             className={cn(
               "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors relative",
               item.active
