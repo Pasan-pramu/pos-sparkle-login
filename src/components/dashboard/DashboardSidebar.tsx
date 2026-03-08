@@ -14,6 +14,7 @@ const navItems = [
   { icon: FileText, label: "Invoices", path: "/dashboard" },
   { icon: BarChart3, label: "Reports", path: "/reports" },
   { icon: UserCheck, label: "Customers", path: "/customers" },
+  { icon: Truck, label: "Suppliers", path: "/suppliers" },
   { icon: Users, label: "Employees", path: "/employees" },
   { icon: Settings, label: "Settings", path: "/settings" },
 ];
