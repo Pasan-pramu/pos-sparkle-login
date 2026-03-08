@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   LayoutDashboard, Monitor, Package, ArrowLeftRight, ShoppingBag, UserCheck,
-  FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight, Truck
+  FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight, Truck, Wallet
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,7 @@ const navItems = [
   { icon: UserCheck, label: "Customers", path: "/customers" },
   { icon: Truck, label: "Suppliers", path: "/suppliers" },
   { icon: Users, label: "Employees", path: "/employees" },
+  { icon: Wallet, label: "Payroll", path: "/payroll" },
   { icon: Settings, label: "Settings", path: "/settings" },
 ];
 
