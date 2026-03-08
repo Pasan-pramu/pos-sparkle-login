@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   LayoutDashboard, Monitor, Package, ArrowLeftRight, ShoppingBag, UserCheck,
-  FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight, Truck, Wallet, ShieldCheck
+  FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight, Truck, Wallet, ShieldCheck, Banknote
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
