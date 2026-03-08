@@ -11,6 +11,7 @@ import POSTerminal from "./pages/POSTerminal";
 import Inventory from "./pages/Inventory";
 import Reports from "./pages/Reports";
 import Employees from "./pages/Employees";
+import Customers from "./pages/Customers";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
