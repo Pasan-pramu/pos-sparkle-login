@@ -25,6 +25,7 @@ const App = () => (
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/pos" element={<POSTerminal />} />
           <Route path="/inventory" element={<Inventory />} />
+          <Route path="/products" element={<Products />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/employees" element={<Employees />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

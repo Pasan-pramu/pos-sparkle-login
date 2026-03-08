@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
   { icon: Monitor, label: "POS Terminal", path: "/pos" },
+  { icon: ShoppingBag, label: "Products", path: "/products" },
   { icon: Package, label: "Inventory", path: "/inventory" },
   { icon: ArrowLeftRight, label: "Stock Transfers", path: "/inventory" },
   { icon: FileText, label: "Invoices", path: "/dashboard" },
