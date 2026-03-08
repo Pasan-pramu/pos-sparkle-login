@@ -54,7 +54,7 @@ const Notifications = () => {
       </div>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 bg-[hsl(220_45%_8%)] border-b border-[hsl(216_44%_24%)] px-4 lg:px-6 h-14 flex items-center gap-4">
+        <header className="sticky top-0 z-30 bg-pos-topbar border-b border-pos-border px-4 lg:px-6 h-14 flex items-center gap-4 shadow-sm dark:shadow-none">
           <h1 className="text-white text-lg font-bold">Notifications</h1>
           {unreadCount > 0 && (
             <span className="bg-[hsl(210_55%_45%)] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">{unreadCount}</span>
