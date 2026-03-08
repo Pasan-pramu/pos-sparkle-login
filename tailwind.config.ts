@@ -12,8 +12,16 @@ export default {
         "2xl": "1400px",
       },
     },
+    fontFamily: {
+      sans: ["Inter", "sans-serif"],
+    },
     extend: {
       colors: {
+        "pos-bg": "hsl(var(--pos-bg))",
+        "pos-card": "hsl(var(--pos-card))",
+        "pos-accent": "hsl(var(--pos-accent))",
+        "pos-accent-end": "hsl(var(--pos-accent-end))",
+        "pos-muted": "hsl(var(--pos-text-muted))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
