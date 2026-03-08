@@ -20,6 +20,7 @@ const demoUsers: Record<string, Role> = {
 };
 
 const LoginCard = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -35,6 +36,7 @@ const LoginCard = () => {
       const matched = demoUsers[email.toLowerCase()] || "Cashier";
       setRole(matched);
       setLoading(false);
+      setTimeout(() => navigate("/dashboard"), 800);
     }, 1200);
   };
 
