@@ -152,6 +152,12 @@
       linear-gradient(90deg, hsl(var(--pos-accent) / 0.06) 1px, transparent 1px);
     background-size: 40px 40px;
   }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .dash-card {
+    @apply bg-pos-card rounded-xl border border-[hsl(216_44%_24%)] transition-transform duration-200 hover:scale-[1.02];
+  }
 }
 
 @keyframes float {

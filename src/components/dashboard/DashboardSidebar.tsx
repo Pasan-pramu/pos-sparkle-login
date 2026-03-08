@@ -1,0 +1,94 @@
+import {
+  LayoutDashboard, Monitor, Package, ArrowLeftRight,
+  FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const navItems = [
+  { icon: LayoutDashboard, label: "Dashboard", active: true },
+  { icon: Monitor, label: "POS Terminal" },
+  { icon: Package, label: "Inventory" },
+  { icon: ArrowLeftRight, label: "Stock Transfers" },
+  { icon: FileText, label: "Invoices" },
+  { icon: BarChart3, label: "Reports" },
+  { icon: Users, label: "Employees" },
+  { icon: Settings, label: "Settings" },
+];
+
+interface Props {
+  collapsed: boolean;
+  onToggle: () => void;
+}
+
+const DashboardSidebar = ({ collapsed, onToggle }: Props) => {
+  return (
+    <div
+      className={cn(
+        "h-screen sticky top-0 flex flex-col bg-pos-bg border-r border-[hsl(216_44%_24%)] transition-all duration-300",
+        collapsed ? "w-[72px]" : "w-[260px]"
+      )}
+    >
+      {/* Logo */}
+      <div className="p-4 flex items-center gap-3 border-b border-[hsl(216_44%_24%)]">
+        <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-pos-accent to-pos-accent-end flex items-center justify-center text-white font-bold text-sm shrink-0">
+          POS
+        </div>
+        {!collapsed && (
+          <div>
+            <h1 className="text-white font-semibold text-sm">POSSystem.lk</h1>
+            <p className="text-pos-muted text-[10px]">Powered by Applantics</p>
+          </div>
+        )}
+      </div>
+
+      {/* Nav */}
+      <nav className="flex-1 py-4 px-2 space-y-1">
+        {navItems.map((item) => (
+          <button
+            key={item.label}
+            className={cn(
+              "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors relative",
+              item.active
+                ? "bg-pos-card text-white"
+                : "text-gray-500 hover:bg-pos-card hover:text-gray-300"
+            )}
+          >
+            {item.active && (
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-pos-accent rounded-r-full" />
+            )}
+            <item.icon size={20} className="shrink-0" />
+            {!collapsed && <span>{item.label}</span>}
+          </button>
+        ))}
+      </nav>
+
+      {/* Collapse toggle */}
+      <button
+        onClick={onToggle}
+        className="mx-2 mb-2 p-2 rounded-lg text-gray-500 hover:bg-pos-card hover:text-white transition-colors flex items-center justify-center"
+      >
+        {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+      </button>
+
+      {/* User */}
+      <div className="p-3 border-t border-[hsl(216_44%_24%)] flex items-center gap-3">
+        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-pos-accent to-pos-accent-end flex items-center justify-center text-white text-xs font-semibold shrink-0">
+          SA
+        </div>
+        {!collapsed && (
+          <div className="flex-1 min-w-0">
+            <p className="text-white text-sm font-medium truncate">Sahan Admin</p>
+            <span className="inline-block text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-400">Admin</span>
+          </div>
+        )}
+        {!collapsed && (
+          <button className="text-gray-500 hover:text-white transition-colors">
+            <LogOut size={18} />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default DashboardSidebar;
