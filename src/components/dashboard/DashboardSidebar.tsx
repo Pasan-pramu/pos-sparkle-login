@@ -48,6 +48,7 @@ const DashboardSidebar = ({ collapsed, onToggle }: Props) => {
         {navItems.map((item) => (
           <button
             key={item.label}
+            onClick={() => item.path && navigate(item.path)}
             className={cn(
               "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors relative",
               item.active
