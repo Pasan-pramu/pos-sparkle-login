@@ -22,6 +22,7 @@ interface Props {
 }
 
 const DashboardSidebar = ({ collapsed, onToggle }: Props) => {
+  const navigate = useNavigate();
   return (
     <div
       className={cn(
