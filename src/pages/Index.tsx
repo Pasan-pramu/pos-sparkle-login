@@ -3,7 +3,7 @@ import LoginCard from "@/components/LoginCard";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className="dark flex min-h-screen bg-background">
       <LeftPanel />
       <LoginCard />
     </div>
