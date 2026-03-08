@@ -17,6 +17,7 @@ const navItems = [
   { icon: Truck, label: "Suppliers", path: "/suppliers" },
   { icon: Users, label: "Employees", path: "/employees" },
   { icon: Wallet, label: "Payroll", path: "/payroll" },
+  { icon: ShieldCheck, label: "User Accounts", path: "/user-accounts" },
   { icon: Settings, label: "Settings", path: "/settings" },
 ];
 
