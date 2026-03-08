@@ -1,36 +1,43 @@
 <!doctype html>
 <html lang="en" class="dark">
+  <script>
+    (function() {
+      var mode = localStorage.getItem('pos-theme-mode');
+      if (!mode) mode = 'dark';
+      var theme = mode;
+      if (mode === 'system') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
   <head>
-    <script>
-      (function() {
-        var mode = localStorage.getItem('pos-theme-mode');
-        if (!mode) mode = 'dark';
-        var theme = mode;
-        if (mode === 'system') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      })();
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Set the document title to the name of your application -->
     <title>Auth /Login</title>
     <meta name="description" content="Lovable Generated Project">
     <meta name="author" content="Lovable" />
+
+    <!-- TODO: Update og:title to match your application name -->
+    
+    
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1ec29afa-fef1-436b-b58c-9ce6812a1c87/id-preview-0f9115b4--e0d10aeb-0792-4f97-8aac-5101a1d19bbe.lovable.app-1772979907958.png">
+
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Lovable" />
     <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1ec29afa-fef1-436b-b58c-9ce6812a1c87/id-preview-0f9115b4--e0d10aeb-0792-4f97-8aac-5101a1d19bbe.lovable.app-1772979907958.png">
     <meta property="og:title" content="Auth /Login">
-    <meta name="twitter:title" content="Auth /Login">
-    <meta property="og:description" content="Lovable Generated Project">
-    <meta name="twitter:description" content="Lovable Generated Project">
-  </head>
+  <meta name="twitter:title" content="Auth /Login">
+  <meta property="og:description" content="Lovable Generated Project">
+  <meta name="twitter:description" content="Lovable Generated Project">
+</head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
