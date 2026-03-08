@@ -39,6 +39,9 @@ const App = () => (
           <Route path="/customers" element={<Customers />} />
           <Route path="/suppliers" element={<Suppliers />} />
           <Route path="/manager" element={<ManagerDashboard />} />
+          <Route path="/shift-start" element={<ShiftStart />} />
+          <Route path="/held-orders" element={<HeldOrders />} />
+          <Route path="/shift-close" element={<ShiftClose />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
