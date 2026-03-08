@@ -14,6 +14,9 @@ import Employees from "./pages/Employees";
 import Customers from "./pages/Customers";
 import Suppliers from "./pages/Suppliers";
 import ManagerDashboard from "./pages/ManagerDashboard";
+import ShiftStart from "./pages/ShiftStart";
+import HeldOrders from "./pages/HeldOrders";
+import ShiftClose from "./pages/ShiftClose";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
