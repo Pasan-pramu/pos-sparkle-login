@@ -53,7 +53,7 @@ const Settings = () => {
         <TopBar onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)} />
         <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
           {/* Mobile: horizontal scroll tabs */}
-          <div className="md:hidden flex gap-1 overflow-x-auto p-3 border-b border-[hsl(216_44%_24%)] bg-[hsl(220_40%_8%)] shrink-0">
+          <div className="md:hidden flex gap-1 overflow-x-auto p-3 border-b border-pos-border bg-pos-bg shrink-0">
             {menuItems.map(item => (
               <button
                 key={item.id}
