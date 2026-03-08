@@ -26,7 +26,7 @@ const HeldOrders = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[hsl(220_40%_4%)]">
+    <div className="min-h-screen bg-pos-page">
       {/* Header */}
       <div className="bg-[hsl(219_38%_18%)] border-b border-[hsl(216_44%_24%)] px-4 sm:px-6 py-4">
         <div className="max-w-4xl mx-auto flex items-center justify-between">

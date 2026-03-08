@@ -80,7 +80,7 @@ const Payroll = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-[hsl(220_40%_4%)]">
+    <div className="flex min-h-screen bg-pos-page">
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>

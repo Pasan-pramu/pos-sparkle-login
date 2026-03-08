@@ -71,7 +71,7 @@ const POSTerminal = () => {
   const grandTotal = cartItems.reduce((s, i) => s + i.lineTotal, 0);
 
   return (
-    <div className="h-screen flex flex-col bg-[hsl(220_40%_6%)] overflow-hidden">
+    <div className="h-screen flex flex-col bg-pos-page overflow-hidden">
       {/* Top Bar */}
       <div className="relative">
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-red-500 via-blue-500 to-green-500" />
