@@ -45,24 +45,27 @@ const DashboardSidebar = ({ collapsed, onToggle }: Props) => {
 
       {/* Nav */}
       <nav className="flex-1 py-4 px-2 space-y-1">
-        {navItems.map((item) => (
-          <button
-            key={item.label}
-            onClick={() => item.path && navigate(item.path)}
-            className={cn(
-              "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors relative",
-              item.active
-                ? "bg-pos-card text-white"
-                : "text-gray-500 hover:bg-pos-card hover:text-gray-300"
-            )}
-          >
-            {item.active && (
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-pos-accent rounded-r-full" />
-            )}
-            <item.icon size={20} className="shrink-0" />
-            {!collapsed && <span>{item.label}</span>}
-          </button>
-        ))}
+        {navItems.map((item) => {
+          const isActive = location.pathname === item.path;
+          return (
+            <button
+              key={item.label}
+              onClick={() => navigate(item.path)}
+              className={cn(
+                "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors relative",
+                isActive
+                  ? "bg-pos-card text-white"
+                  : "text-gray-500 hover:bg-pos-card hover:text-gray-300"
+              )}
+            >
+              {isActive && (
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-pos-accent rounded-r-full" />
+              )}
+              <item.icon size={20} className="shrink-0" />
+              {!collapsed && <span>{item.label}</span>}
+            </button>
+          );
+        })}
       </nav>
 
       {/* Collapse toggle */}
