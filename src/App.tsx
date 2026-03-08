@@ -12,6 +12,7 @@ import Inventory from "./pages/Inventory";
 import Reports from "./pages/Reports";
 import Employees from "./pages/Employees";
 import Customers from "./pages/Customers";
+import Suppliers from "./pages/Suppliers";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
