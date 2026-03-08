@@ -71,17 +71,17 @@ const POSTerminal = () => {
   const grandTotal = cartItems.reduce((s, i) => s + i.lineTotal, 0);
 
   return (
-    <div className="h-screen flex flex-col bg-pos-page overflow-hidden">
+    <div className="h-screen flex flex-col bg-[hsl(220_40%_6%)] overflow-hidden">
       {/* Top Bar */}
       <div className="relative">
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-red-500 via-blue-500 to-green-500" />
-        <div className="bg-pos-topbar border-b border-pos-border px-4 h-12 flex items-center gap-4 shadow-sm dark:shadow-none">
-          <button onClick={() => navigate("/dashboard")} className="text-pos-text-secondary hover:text-pos-text transition-colors">
+        <div className="bg-[hsl(220_45%_8%)] border-b border-[hsl(216_44%_24%)] px-4 h-12 flex items-center gap-4">
+          <button onClick={() => navigate("/dashboard")} className="text-gray-400 hover:text-white transition-colors">
             <ArrowLeft size={20} />
           </button>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-red-500" />
-            <span className="text-pos-text text-sm font-medium">Branch 01 — Colombo</span>
+            <span className="text-white text-sm font-medium">Branch 01 — Colombo</span>
           </div>
           <div className="ml-auto flex items-center gap-4 text-sm">
             <span className="text-pos-muted hidden sm:block">Cashier: <span className="text-white">Nimal P.</span></span>

@@ -45,7 +45,7 @@ const Settings = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-pos-page">
+    <div className="flex min-h-screen bg-[hsl(220_40%_6%)]">
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
@@ -53,7 +53,7 @@ const Settings = () => {
         <TopBar onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)} />
         <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
           {/* Mobile: horizontal scroll tabs */}
-          <div className="md:hidden flex gap-1 overflow-x-auto p-3 border-b border-pos-border bg-pos-bg shrink-0">
+          <div className="md:hidden flex gap-1 overflow-x-auto p-3 border-b border-[hsl(216_44%_24%)] bg-[hsl(220_40%_8%)] shrink-0">
             {menuItems.map(item => (
               <button
                 key={item.id}
@@ -62,7 +62,7 @@ const Settings = () => {
                   "flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs whitespace-nowrap transition-colors shrink-0",
                   activeSection === item.id
                     ? "bg-pos-accent text-white"
-                    : "text-pos-text-secondary hover:text-pos-text bg-pos-card"
+                    : "text-gray-500 hover:text-gray-300 bg-pos-card"
                 )}
               >
                 <item.icon size={14} />
@@ -75,7 +75,7 @@ const Settings = () => {
           </div>
 
           {/* Desktop: side menu */}
-          <div className="hidden md:flex flex-col w-[220px] shrink-0 bg-pos-bg border-r border-pos-border p-3 overflow-y-auto">
+          <div className="hidden md:flex flex-col w-[220px] shrink-0 bg-[hsl(220_40%_8%)] border-r border-[hsl(216_44%_24%)] p-3 overflow-y-auto">
             <p className="text-pos-muted text-[10px] font-semibold uppercase tracking-wider mb-3 px-2">Settings</p>
             <nav className="space-y-0.5">
               {menuItems.map(item => (
@@ -85,8 +85,8 @@ const Settings = () => {
                   className={cn(
                     "w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm transition-colors relative",
                     activeSection === item.id
-                      ? "bg-pos-card text-pos-text"
-                      : "text-pos-text-secondary hover:bg-pos-hover hover:text-pos-text"
+                      ? "bg-pos-card text-white"
+                      : "text-gray-500 hover:bg-pos-card/50 hover:text-gray-300"
                   )}
                 >
                   {activeSection === item.id && (

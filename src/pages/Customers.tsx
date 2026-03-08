@@ -61,7 +61,7 @@ const Customers = () => {
   const initials = (name: string) => name.split(" ").map(n => n[0]).join("").substring(0, 2);
 
   return (
-    <div className="flex min-h-screen bg-pos-page">
+    <div className="flex min-h-screen bg-[hsl(220_40%_6%)]">
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>

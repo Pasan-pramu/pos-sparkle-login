@@ -1,20 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
-  <script>
-    (function() {
-      var mode = localStorage.getItem('pos-theme-mode');
-      if (!mode) mode = 'dark';
-      var theme = mode;
-      if (mode === 'system') {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    })();
-  </script>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

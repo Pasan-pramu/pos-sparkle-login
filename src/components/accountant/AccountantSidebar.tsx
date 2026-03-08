@@ -27,19 +27,19 @@ const AccountantSidebar = ({ collapsed, onToggle, onNavigateSection }: Props) =>
   return (
     <div
       className={cn(
-        "h-screen sticky top-0 flex flex-col bg-pos-bg border-r border-pos-border transition-all duration-300 dark:shadow-none shadow-sm",
+        "h-screen sticky top-0 flex flex-col bg-[hsl(220_40%_6%)] border-r border-[hsl(216_44%_24%)] transition-all duration-300",
         collapsed ? "w-[72px]" : "w-[260px]"
       )}
     >
       {/* Logo */}
-      <div className="p-4 flex items-center gap-3 border-b border-pos-border">
+      <div className="p-4 flex items-center gap-3 border-b border-[hsl(216_44%_24%)]">
         <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[hsl(280_67%_55%)] to-[hsl(280_67%_35%)] flex items-center justify-center text-white font-bold text-sm shrink-0">
           POS
         </div>
         {!collapsed && (
           <div>
-            <h1 className="text-pos-text font-semibold text-sm">POSSystem.lk</h1>
-            <p className="text-pos-muted text-[10px]">Finance Panel</p>
+            <h1 className="text-white font-semibold text-sm">POSSystem.lk</h1>
+            <p className="text-[hsl(215_20%_65%)] text-[10px]">Finance Panel</p>
           </div>
         )}
       </div>
@@ -60,8 +60,8 @@ const AccountantSidebar = ({ collapsed, onToggle, onNavigateSection }: Props) =>
               className={cn(
                 "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors relative",
                 isActive
-                  ? "bg-pos-card text-pos-text dark:bg-pos-card bg-[hsl(210_40%_95%)]"
-                  : "text-pos-text-secondary hover:bg-pos-hover hover:text-pos-text"
+                  ? "bg-[hsl(219_38%_18%)] text-white"
+                  : "text-gray-500 hover:bg-[hsl(219_38%_18%)] hover:text-gray-300"
               )}
             >
               {isActive && (
@@ -77,24 +77,24 @@ const AccountantSidebar = ({ collapsed, onToggle, onNavigateSection }: Props) =>
       {/* Collapse toggle */}
       <button
         onClick={onToggle}
-        className="mx-2 mb-2 p-2 rounded-lg text-pos-text-secondary hover:bg-pos-hover hover:text-pos-text transition-colors flex items-center justify-center"
+        className="mx-2 mb-2 p-2 rounded-lg text-gray-500 hover:bg-[hsl(219_38%_18%)] hover:text-white transition-colors flex items-center justify-center"
       >
         {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
       </button>
 
       {/* User */}
-      <div className="p-3 border-t border-pos-border flex items-center gap-3">
+      <div className="p-3 border-t border-[hsl(216_44%_24%)] flex items-center gap-3">
         <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[hsl(280_67%_55%)] to-[hsl(280_67%_35%)] flex items-center justify-center text-white text-xs font-semibold shrink-0">
           AP
         </div>
         {!collapsed && (
           <div className="flex-1 min-w-0">
-            <p className="text-pos-text text-sm font-medium truncate">Ashan Perera</p>
+            <p className="text-white text-sm font-medium truncate">Ashan Perera</p>
             <span className="inline-block text-[10px] px-1.5 py-0.5 rounded bg-[hsl(280_67%_55%)]/20 text-[hsl(280_67%_65%)]">Accountant</span>
           </div>
         )}
         {!collapsed && (
-          <button className="text-pos-text-secondary hover:text-pos-text transition-colors">
+          <button className="text-gray-500 hover:text-white transition-colors">
             <LogOut size={18} />
           </button>
         )}

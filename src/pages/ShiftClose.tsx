@@ -35,7 +35,7 @@ const ShiftClose = () => {
   };
 
   return (
-    <div className="min-h-screen bg-pos-page">
+    <div className="min-h-screen bg-[hsl(220_40%_4%)]">
       {/* Header */}
       <div className="bg-[hsl(219_38%_18%)] border-b border-[hsl(216_44%_24%)] px-4 sm:px-6 py-3">
         <div className="max-w-2xl mx-auto flex items-center gap-3">

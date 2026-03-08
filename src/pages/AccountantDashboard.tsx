@@ -72,7 +72,7 @@ const AccountantDashboard = () => {
   const totalBranchRevenue = BRANCH_REVENUE_CHART.reduce((s, b) => s + b.value, 0);
 
   return (
-    <div className="flex min-h-screen bg-pos-page">
+    <div className="flex min-h-screen bg-[hsl(220_40%_4%)]">
       {/* Sidebar */}
       <div className="hidden md:block">
         <AccountantSidebar
