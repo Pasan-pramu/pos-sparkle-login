@@ -13,6 +13,7 @@ import Reports from "./pages/Reports";
 import Employees from "./pages/Employees";
 import Customers from "./pages/Customers";
 import Suppliers from "./pages/Suppliers";
+import ManagerDashboard from "./pages/ManagerDashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
