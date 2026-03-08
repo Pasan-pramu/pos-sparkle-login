@@ -1,6 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  LayoutDashboard, Monitor, Package, ArrowLeftRight,
+  LayoutDashboard, Monitor, Package, ArrowLeftRight, ShoppingBag,
   FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight
 } from "lucide-react";
 import { cn } from "@/lib/utils";
