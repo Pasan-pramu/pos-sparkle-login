@@ -23,7 +23,7 @@ interface Props {
 
 const DashboardSidebar = ({ collapsed, onToggle }: Props) => {
   const navigate = useNavigate();
-  return (
+  const location = useLocation();
     <div
       className={cn(
         "h-screen sticky top-0 flex flex-col bg-pos-bg border-r border-[hsl(216_44%_24%)] transition-all duration-300",
