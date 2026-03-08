@@ -52,7 +52,7 @@ const DashboardSidebar = ({ collapsed, onToggle }: Props) => {
       {/* Nav */}
       <nav className="flex-1 py-4 px-2 space-y-1">
         {navItems.map((item) => {
-          const isActive = location.pathname === item.path;
+          const isActive = loc.pathname === item.path;
           return (
             <button
               key={item.label}
