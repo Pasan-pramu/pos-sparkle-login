@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import Products from "./pages/Products";
 import Dashboard from "./pages/Dashboard";
 import POSTerminal from "./pages/POSTerminal";
 import Inventory from "./pages/Inventory";
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/pos" element={<POSTerminal />} />
           <Route path="/inventory" element={<Inventory />} />
+          <Route path="/products" element={<Products />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/employees" element={<Employees />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

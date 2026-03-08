@@ -1,6 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  LayoutDashboard, Monitor, Package, ArrowLeftRight,
+  LayoutDashboard, Monitor, Package, ArrowLeftRight, ShoppingBag,
   FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
   { icon: Monitor, label: "POS Terminal", path: "/pos" },
+  { icon: ShoppingBag, label: "Products", path: "/products" },
   { icon: Package, label: "Inventory", path: "/inventory" },
   { icon: ArrowLeftRight, label: "Stock Transfers", path: "/inventory" },
   { icon: FileText, label: "Invoices", path: "/dashboard" },
