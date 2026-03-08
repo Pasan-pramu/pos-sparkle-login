@@ -51,6 +51,7 @@ const App = () => (
           <Route path="/payroll" element={<Payroll />} />
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/user-accounts" element={<UserAccounts />} />
+          <Route path="/salary" element={<SalaryManagement />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
