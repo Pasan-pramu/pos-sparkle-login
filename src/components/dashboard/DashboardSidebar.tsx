@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   LayoutDashboard, Monitor, Package, ArrowLeftRight,
   FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight
