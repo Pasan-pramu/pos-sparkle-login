@@ -6,14 +6,14 @@ import {
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { icon: LayoutDashboard, label: "Dashboard", active: true, path: "/dashboard" },
+  { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
   { icon: Monitor, label: "POS Terminal", path: "/pos" },
-  { icon: Package, label: "Inventory" },
-  { icon: ArrowLeftRight, label: "Stock Transfers" },
-  { icon: FileText, label: "Invoices" },
-  { icon: BarChart3, label: "Reports" },
-  { icon: Users, label: "Employees" },
-  { icon: Settings, label: "Settings" },
+  { icon: Package, label: "Inventory", path: "/inventory" },
+  { icon: ArrowLeftRight, label: "Stock Transfers", path: "/inventory" },
+  { icon: FileText, label: "Invoices", path: "/dashboard" },
+  { icon: BarChart3, label: "Reports", path: "/reports" },
+  { icon: Users, label: "Employees", path: "/dashboard" },
+  { icon: Settings, label: "Settings", path: "/dashboard" },
 ];
 
 interface Props {
