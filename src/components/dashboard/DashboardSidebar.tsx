@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Monitor, Package, ArrowLeftRight,
   FileText, BarChart3, Users, Settings, LogOut, ChevronLeft, ChevronRight
@@ -5,8 +6,8 @@ import {
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { icon: LayoutDashboard, label: "Dashboard", active: true },
-  { icon: Monitor, label: "POS Terminal" },
+  { icon: LayoutDashboard, label: "Dashboard", active: true, path: "/dashboard" },
+  { icon: Monitor, label: "POS Terminal", path: "/pos" },
   { icon: Package, label: "Inventory" },
   { icon: ArrowLeftRight, label: "Stock Transfers" },
   { icon: FileText, label: "Invoices" },
