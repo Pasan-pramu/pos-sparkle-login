@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 
@@ -19,6 +20,7 @@ const demoUsers: Record<string, Role> = {
 };
 
 const LoginCard = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -34,6 +36,7 @@ const LoginCard = () => {
       const matched = demoUsers[email.toLowerCase()] || "Cashier";
       setRole(matched);
       setLoading(false);
+      setTimeout(() => navigate("/dashboard"), 800);
     }, 1200);
   };
 
