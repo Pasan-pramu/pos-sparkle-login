@@ -12,7 +12,7 @@ const navItems = [
   { icon: ArrowLeftRight, label: "Stock Transfers", path: "/inventory" },
   { icon: FileText, label: "Invoices", path: "/dashboard" },
   { icon: BarChart3, label: "Reports", path: "/reports" },
-  { icon: Users, label: "Employees", path: "/dashboard" },
+  { icon: Users, label: "Employees", path: "/employees" },
   { icon: Settings, label: "Settings", path: "/dashboard" },
 ];
 

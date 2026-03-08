@@ -8,6 +8,7 @@ import Dashboard from "./pages/Dashboard";
 import POSTerminal from "./pages/POSTerminal";
 import Inventory from "./pages/Inventory";
 import Reports from "./pages/Reports";
+import Employees from "./pages/Employees";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/pos" element={<POSTerminal />} />
           <Route path="/inventory" element={<Inventory />} />
           <Route path="/reports" element={<Reports />} />
+          <Route path="/employees" element={<Employees />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
