@@ -20,6 +20,7 @@ import ShiftClose from "./pages/ShiftClose";
 import AccountantDashboard from "./pages/AccountantDashboard";
 import Payroll from "./pages/Payroll";
 import Notifications from "./pages/Notifications";
+import SalaryManagement from "./pages/SalaryManagement";
 import UserAccounts from "./pages/UserAccounts";
 import NotFound from "./pages/NotFound";
 
@@ -50,6 +51,7 @@ const App = () => (
           <Route path="/payroll" element={<Payroll />} />
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/user-accounts" element={<UserAccounts />} />
+          <Route path="/salary" element={<SalaryManagement />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
