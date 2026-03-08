@@ -14,6 +14,9 @@ import Employees from "./pages/Employees";
 import Customers from "./pages/Customers";
 import Suppliers from "./pages/Suppliers";
 import ManagerDashboard from "./pages/ManagerDashboard";
+import ShiftStart from "./pages/ShiftStart";
+import HeldOrders from "./pages/HeldOrders";
+import ShiftClose from "./pages/ShiftClose";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +39,9 @@ const App = () => (
           <Route path="/customers" element={<Customers />} />
           <Route path="/suppliers" element={<Suppliers />} />
           <Route path="/manager" element={<ManagerDashboard />} />
+          <Route path="/shift-start" element={<ShiftStart />} />
+          <Route path="/held-orders" element={<HeldOrders />} />
+          <Route path="/shift-close" element={<ShiftClose />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
