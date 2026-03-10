@@ -5,12 +5,13 @@ import EmployeeCard from "@/components/employees/EmployeeCard";
 import EmployeeDetailPanel from "@/components/employees/EmployeeDetailPanel";
 import EmployeeFormModal from "@/components/employees/EmployeeFormModal";
 import { employees as mockEmployees, Employee, EmployeeRole, branchNames } from "@/data/employeeData";
-import { Search, Plus, Users, Shield, DollarSign, UserCheck } from "lucide-react";
+import { Search, Plus, Users, Shield, DollarSign, UserCheck, Menu } from "lucide-react";
 
 const roleOptions: EmployeeRole[] = ["Admin", "Manager", "Cashier", "Accountant"];
 
 const Employees = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [branchFilter, setBranchFilter] = useState<number | null>(null);
   const [roleFilter, setRoleFilter] = useState<EmployeeRole | "">("");
@@ -49,12 +50,25 @@ const Employees = () => {
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <DashboardSidebar collapsed={false} onToggle={() => setMobileSidebarOpen(false)} />
+          </div>
+        </>
+      )}
 
       <div className="flex-1 flex flex-col min-h-screen pb-16 md:pb-0">
         {/* Top Bar */}
         <div className="bg-[hsl(220_44%_8%)] border-b border-[hsl(216_44%_24%)] px-4 lg:px-6 py-4">
           <div className="flex flex-col lg:flex-row lg:items-center gap-4">
-            <h1 className="text-white text-xl font-bold">Employee Management</h1>
+            <div className="flex items-center gap-3">
+              <button onClick={() => setMobileSidebarOpen(true)} className="md:hidden text-gray-400 hover:text-white">
+                <Menu size={22} />
+              </button>
+              <h1 className="text-white text-xl font-bold">Employee Management</h1>
+            </div>
 
             <div className="flex-1 flex flex-wrap items-center gap-3 lg:justify-end">
               {/* Search */}

@@ -70,12 +70,12 @@ const ProductTable = ({ products, onEdit, onDuplicate, onDelete, onToggleActive 
               />
             </th>
             <th className="text-left p-3 text-gray-300 font-medium">Product</th>
-            <th className="text-left p-3 text-gray-300 font-medium">Category</th>
-            <th className="text-left p-3 text-gray-300 font-medium">Brand</th>
-            <th className="text-center p-3 text-gray-300 font-medium">Variants</th>
+            <th className="text-left p-3 text-gray-300 font-medium hidden md:table-cell">Category</th>
+            <th className="text-left p-3 text-gray-300 font-medium hidden lg:table-cell">Brand</th>
+            <th className="text-center p-3 text-gray-300 font-medium hidden sm:table-cell">Variants</th>
             <th className="text-right p-3 text-gray-300 font-medium">Retail</th>
-            <th className="text-right p-3 text-gray-300 font-medium">Wholesale</th>
-            <th className="text-right p-3 text-gray-300 font-medium">Stock</th>
+            <th className="text-right p-3 text-gray-300 font-medium hidden lg:table-cell">Wholesale</th>
+            <th className="text-right p-3 text-gray-300 font-medium hidden sm:table-cell">Stock</th>
             <th className="text-center p-3 text-gray-300 font-medium">Status</th>
             <th className="text-center p-3 text-gray-300 font-medium">Actions</th>
           </tr>
@@ -116,13 +116,13 @@ const ProductTable = ({ products, onEdit, onDuplicate, onDelete, onToggleActive 
                       </div>
                     </div>
                   </td>
-                  <td className="p-3">
+                  <td className="p-3 hidden md:table-cell">
                     <span className={`text-xs px-2 py-1 rounded-full border ${categoryColors[product.category] || "bg-gray-500/20 text-gray-400"}`}>
                       {product.category}
                     </span>
                   </td>
-                  <td className="p-3 text-gray-300">{product.brand}</td>
-                  <td className="p-3 text-center">
+                  <td className="p-3 text-gray-300 hidden lg:table-cell">{product.brand}</td>
+                  <td className="p-3 text-center hidden sm:table-cell">
                     <span className="text-xs px-2 py-1 rounded-full bg-pos-accent/10 text-pos-accent border border-pos-accent/20">
                       {product.variants.length} variants
                     </span>
@@ -130,10 +130,10 @@ const ProductTable = ({ products, onEdit, onDuplicate, onDelete, onToggleActive 
                   <td className="p-3 text-right text-white font-medium tabular-nums">
                     LKR {product.retailPrice.toLocaleString()}
                   </td>
-                  <td className="p-3 text-right text-pos-muted tabular-nums">
+                  <td className="p-3 text-right text-pos-muted tabular-nums hidden lg:table-cell">
                     LKR {product.wholesalePrice.toLocaleString()}
                   </td>
-                  <td className={`p-3 text-right font-medium tabular-nums ${getStockColor(totalStock)}`}>
+                  <td className={`p-3 text-right font-medium tabular-nums hidden sm:table-cell ${getStockColor(totalStock)}`}>
                     {totalStock}
                   </td>
                   <td className="p-3 text-center" onClick={e => e.stopPropagation()}>

@@ -20,6 +20,7 @@ const summaryCards = [
 
 const Inventory = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [activeTab, setActiveTab] = useState(0);
 
   return (
@@ -27,8 +28,16 @@ const Inventory = () => {
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <DashboardSidebar collapsed={false} onToggle={() => setMobileSidebarOpen(false)} />
+          </div>
+        </>
+      )}
       <div className="flex-1 flex flex-col min-h-screen pb-16 md:pb-0">
-        <TopBar onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)} />
+        <TopBar onToggleSidebar={() => setMobileSidebarOpen(true)} />
         <main className="flex-1 p-4 lg:p-6 space-y-6 overflow-auto">
           {/* Summary Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

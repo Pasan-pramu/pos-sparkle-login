@@ -76,15 +76,15 @@ const CustomerFormModal = ({ open, onClose, customer, onSave }: Props) => {
     <AnimatePresence>
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center p-0 md:p-4 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
       >
         <motion.div
           initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
           onClick={e => e.stopPropagation()}
-          className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-pos-card rounded-2xl border border-[hsl(216_44%_24%)] shadow-2xl"
+          className="w-full h-full md:h-auto md:max-w-lg md:max-h-[90vh] overflow-y-auto bg-pos-card rounded-none md:rounded-2xl border border-[hsl(216_44%_24%)] shadow-2xl"
         >
-          <div className="sticky top-0 z-10 flex items-center justify-between p-5 border-b border-[hsl(216_44%_24%)] bg-pos-card rounded-t-2xl">
+          <div className="sticky top-0 z-10 flex items-center justify-between p-5 border-b border-[hsl(216_44%_24%)] bg-pos-card md:rounded-t-2xl">
             <h2 className="text-white text-lg font-bold">{isEdit ? "Edit Customer" : "Add New Customer"}</h2>
             <button onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[hsl(216_44%_24%)]"><X size={20} /></button>
           </div>
@@ -165,7 +165,7 @@ const CustomerFormModal = ({ open, onClose, customer, onSave }: Props) => {
             </div>
           </div>
 
-          <div className="sticky bottom-0 flex items-center justify-end gap-3 p-5 border-t border-[hsl(216_44%_24%)] bg-pos-card rounded-b-2xl">
+          <div className="sticky bottom-0 flex items-center justify-end gap-3 p-5 border-t border-[hsl(216_44%_24%)] bg-pos-card md:rounded-b-2xl">
             <button onClick={onClose} className="px-4 py-2.5 rounded-lg border border-[hsl(216_44%_24%)] text-gray-400 text-sm hover:bg-[hsl(216_44%_24%)] hover:text-white transition-colors">Cancel</button>
             <button onClick={handleSave} className="px-5 py-2.5 rounded-lg bg-gradient-to-r from-pos-accent to-pos-accent-end text-white text-sm font-medium hover:opacity-90 transition-opacity glow-btn">
               {isEdit ? "Update Customer" : "Save Customer"}

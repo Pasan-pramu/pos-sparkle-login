@@ -160,6 +160,17 @@
   }
 }
 
+/* Mobile: sticky first column for horizontally scrollable tables */
+@media (max-width: 767px) {
+  .overflow-x-auto th:first-child,
+  .overflow-x-auto td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background-color: inherit;
+  }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-8px); }

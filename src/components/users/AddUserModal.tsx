@@ -60,7 +60,7 @@ const AddUserModal = ({ open, onClose }: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={v => !v && handleClose()}>
-      <DialogContent className="bg-[hsl(220_40%_8%)] border-[hsl(216_44%_24%)] text-white max-w-2xl max-h-[90vh] overflow-y-auto p-0">
+      <DialogContent className="bg-[hsl(220_40%_8%)] border-[hsl(216_44%_24%)] text-white w-full h-full md:h-auto md:max-w-2xl md:max-h-[90vh] overflow-y-auto p-0 rounded-none md:rounded-lg">
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-[hsl(216_44%_24%)]">
           <div>
@@ -172,7 +172,7 @@ const AddUserModal = ({ open, onClose }: Props) => {
               {selectedRole && selectedRole !== "Admin" && selectedRole !== "Accountant" && (
                 <div>
                   <label className="text-xs text-gray-400 mb-3 block">Assign Branch</label>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {branchList.map(b => (
                       <button
                         key={b.name}

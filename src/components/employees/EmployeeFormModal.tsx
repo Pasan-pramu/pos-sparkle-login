@@ -46,8 +46,8 @@ const EmployeeFormModal = ({ employee, onClose, onSave }: Props) => {
   return (
     <>
       <div className="fixed inset-0 bg-black/60 z-50" onClick={onClose} />
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div className="bg-[hsl(219_38%_18%)] rounded-2xl border border-[hsl(216_44%_24%)] w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-0 md:p-4">
+        <div className="bg-[hsl(219_38%_18%)] rounded-none md:rounded-2xl border border-[hsl(216_44%_24%)] w-full h-full md:h-auto md:max-w-2xl md:max-h-[90vh] overflow-y-auto">
           {/* Header */}
           <div className="p-6 border-b border-[hsl(216_44%_24%)] flex items-center justify-between">
             <h2 className="text-white text-lg font-bold">{isNew ? "Add New Employee" : `Edit ${employee.name}`}</h2>

@@ -40,9 +40,9 @@ const LoyaltyProgramSettings = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="text-pos-muted text-xs mb-1 block">Points per LKR spent</label>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-gray-400 text-sm">1 point per</span>
-                <input type="number" value={pointsPerLKR} onChange={e => setPointsPerLKR(Number(e.target.value))} className="w-24 bg-[hsl(220_40%_8%)] border border-[hsl(216_44%_24%)] rounded-lg px-3 py-2 text-white text-sm text-center focus:outline-none focus:border-pos-accent tabular-nums" />
+                <input type="number" value={pointsPerLKR} onChange={e => setPointsPerLKR(Number(e.target.value))} className="w-20 sm:w-24 bg-[hsl(220_40%_8%)] border border-[hsl(216_44%_24%)] rounded-lg px-3 py-2 text-white text-sm text-center focus:outline-none focus:border-pos-accent tabular-nums" />
                 <span className="text-gray-400 text-sm">LKR</span>
               </div>
             </div>
@@ -52,11 +52,11 @@ const LoyaltyProgramSettings = () => {
             </div>
             <div>
               <label className="text-pos-muted text-xs mb-1 block">Points value</label>
-              <div className="flex items-center gap-2">
-                <input type="number" value={pointsValue} onChange={e => setPointsValue(Number(e.target.value))} className="w-20 bg-[hsl(220_40%_8%)] border border-[hsl(216_44%_24%)] rounded-lg px-3 py-2 text-white text-sm text-center focus:outline-none focus:border-pos-accent tabular-nums" />
+              <div className="flex items-center gap-2 flex-wrap">
+                <input type="number" value={pointsValue} onChange={e => setPointsValue(Number(e.target.value))} className="w-16 sm:w-20 bg-[hsl(220_40%_8%)] border border-[hsl(216_44%_24%)] rounded-lg px-3 py-2 text-white text-sm text-center focus:outline-none focus:border-pos-accent tabular-nums" />
                 <span className="text-gray-400 text-sm">points =</span>
                 <span className="text-gray-400 text-sm">LKR</span>
-                <input type="number" value={lkrValue} onChange={e => setLkrValue(Number(e.target.value))} className="w-20 bg-[hsl(220_40%_8%)] border border-[hsl(216_44%_24%)] rounded-lg px-3 py-2 text-white text-sm text-center focus:outline-none focus:border-pos-accent tabular-nums" />
+                <input type="number" value={lkrValue} onChange={e => setLkrValue(Number(e.target.value))} className="w-16 sm:w-20 bg-[hsl(220_40%_8%)] border border-[hsl(216_44%_24%)] rounded-lg px-3 py-2 text-white text-sm text-center focus:outline-none focus:border-pos-accent tabular-nums" />
               </div>
             </div>
             <div>

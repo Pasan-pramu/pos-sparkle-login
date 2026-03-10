@@ -69,7 +69,7 @@ const TransferDrawer = ({ open, onClose, productId }: Props) => {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 250 }}
-            className="fixed right-0 top-0 h-full w-full max-w-[400px] bg-pos-card border-l border-[hsl(216_44%_24%)] z-50 flex flex-col"
+            className="fixed right-0 top-0 h-full w-full max-w-full md:max-w-[400px] bg-pos-card border-l border-[hsl(216_44%_24%)] z-50 flex flex-col"
           >
             <div className="flex items-center justify-between p-4 border-b border-[hsl(216_44%_24%)]">
               <h2 className="text-white font-semibold text-lg">New Stock Transfer</h2>

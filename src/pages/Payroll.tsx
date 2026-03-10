@@ -1,10 +1,11 @@
 import { useState } from "react";
 import {
   ChevronLeft, ChevronRight, Download, Settings2, ChevronDown, ChevronUp,
-  DollarSign, Users, TrendingUp, CheckCircle, Eye, Check, MoreHorizontal,
+  DollarSign, Users, TrendingUp, CheckCircle, Eye, Check, MoreHorizontal, Menu,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
+import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
 import SalarySlipModal from "@/components/payroll/SalarySlipModal";
 import CommissionSettingsPanel from "@/components/payroll/CommissionSettingsPanel";
 import { PAYROLL_EMPLOYEES, ADVANCES, type PayrollEmployee } from "@/data/payrollData";
@@ -31,6 +32,7 @@ type Tab = "payroll" | "advances";
 
 const Payroll = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [monthIdx, setMonthIdx] = useState(4); // May
   const [year] = useState(2025);
   const [selectedBranches, setSelectedBranches] = useState<string[]>(["Colombo", "Kandy", "Galle"]);
@@ -84,10 +86,21 @@ const Payroll = () => {
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <DashboardSidebar collapsed={false} onToggle={() => setMobileSidebarOpen(false)} />
+          </div>
+        </>
+      )}
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 pb-16 md:pb-0">
         {/* Top Bar */}
         <header className="sticky top-0 z-30 bg-[hsl(220_45%_8%)] border-b border-[hsl(216_44%_24%)] px-4 lg:px-6 h-14 flex items-center gap-3">
+          <button onClick={() => setMobileSidebarOpen(true)} className="md:hidden text-gray-400 hover:text-white">
+            <Menu size={22} />
+          </button>
           <h1 className="text-white text-lg font-bold hidden sm:block">Payroll Management</h1>
 
           {/* Month nav */}
@@ -102,7 +115,7 @@ const Payroll = () => {
           </div>
 
           {/* Branch pills */}
-          <div className="hidden lg:flex gap-1.5 ml-4">
+          <div className="hidden sm:flex gap-1.5 ml-0 sm:ml-4">
             {BRANCHES.map((b) => (
               <button
                 key={b.name}
@@ -359,6 +372,8 @@ const Payroll = () => {
 
       {/* Commission Settings */}
       <CommissionSettingsPanel open={commissionOpen} onClose={() => setCommissionOpen(false)} />
+
+      <MobileBottomNav />
     </div>
   );
 };

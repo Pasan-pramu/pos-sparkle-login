@@ -148,7 +148,7 @@ const ProductFormModal = ({ open, onClose, product, onSave }: Props) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center p-0 md:p-4 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
       >
         <motion.div
@@ -156,10 +156,10 @@ const ProductFormModal = ({ open, onClose, product, onSave }: Props) => {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.95, opacity: 0 }}
           onClick={e => e.stopPropagation()}
-          className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-pos-card rounded-2xl border border-[hsl(216_44%_24%)] shadow-2xl"
+          className="w-full h-full md:h-auto md:max-w-3xl md:max-h-[90vh] overflow-y-auto bg-pos-card rounded-none md:rounded-2xl border border-[hsl(216_44%_24%)] shadow-2xl"
         >
           {/* Header */}
-          <div className="sticky top-0 z-10 flex items-center justify-between p-5 border-b border-[hsl(216_44%_24%)] bg-pos-card rounded-t-2xl">
+          <div className="sticky top-0 z-10 flex items-center justify-between p-5 border-b border-[hsl(216_44%_24%)] bg-pos-card md:rounded-t-2xl">
             <h2 className="text-white text-lg font-bold">{isEdit ? "Edit Product" : "Add New Product"}</h2>
             <button onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[hsl(216_44%_24%)] transition-colors">
               <X size={20} />
@@ -322,7 +322,7 @@ const ProductFormModal = ({ open, onClose, product, onSave }: Props) => {
                 {!isEdit && !hasVariants && (
                   <div>
                     <label className="text-pos-muted text-xs mb-2 block">Initial Stock per Branch</label>
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {[
                         { label: "Branch 1", color: "border-red-500/40", value: branch1Stock, set: setBranch1Stock },
                         { label: "Branch 2", color: "border-blue-500/40", value: branch2Stock, set: setBranch2Stock },

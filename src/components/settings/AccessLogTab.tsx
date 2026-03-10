@@ -8,12 +8,15 @@ const AccessLogTab = () => {
       <p className="text-gray-400 text-sm">Every login, permission change, and denied action across the system.</p>
 
       <div className="overflow-x-auto rounded-xl border border-[hsl(216_44%_24%)]">
-        <table className="w-full text-sm min-w-[800px]">
+        <table className="w-full text-sm">
           <thead>
             <tr className="bg-[hsl(216_44%_20%)]">
-              {["Date / Time", "User", "Action Attempted", "Result", "Branch", "IP Address"].map(h => (
-                <th key={h} className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider">{h}</th>
-              ))}
+              <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider">Date / Time</th>
+              <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider">User</th>
+              <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider hidden md:table-cell">Action Attempted</th>
+              <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider">Result</th>
+              <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider hidden lg:table-cell">Branch</th>
+              <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider hidden lg:table-cell">IP Address</th>
             </tr>
           </thead>
           <tbody>
@@ -28,7 +31,7 @@ const AccessLogTab = () => {
               >
                 <td className="py-3 px-4 text-gray-400 text-xs font-mono whitespace-nowrap">{entry.datetime}</td>
                 <td className="py-3 px-4 text-white text-xs font-medium">{entry.user}</td>
-                <td className="py-3 px-4 text-gray-300 text-xs">{entry.action}</td>
+                <td className="py-3 px-4 text-gray-300 text-xs hidden md:table-cell">{entry.action}</td>
                 <td className="py-3 px-4">
                   <span className={cn(
                     "text-[10px] px-2.5 py-1 rounded-full font-semibold",
@@ -39,8 +42,8 @@ const AccessLogTab = () => {
                     {entry.result === "allowed" ? "Allowed" : "Denied"}
                   </span>
                 </td>
-                <td className="py-3 px-4 text-gray-400 text-xs">{entry.branch}</td>
-                <td className="py-3 px-4 text-gray-500 text-xs font-mono">{entry.ip}</td>
+                <td className="py-3 px-4 text-gray-400 text-xs hidden lg:table-cell">{entry.branch}</td>
+                <td className="py-3 px-4 text-gray-500 text-xs font-mono hidden lg:table-cell">{entry.ip}</td>
               </tr>
             ))}
           </tbody>

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Search, CheckCheck, Trash2, BellOff } from "lucide-react";
+import { Search, CheckCheck, Trash2, BellOff, Menu } from "lucide-react";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
+import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
 import { NotificationItem } from "@/components/notifications/NotificationPanel";
 import {
   MOCK_NOTIFICATIONS, groupNotificationsByDate,
@@ -27,6 +28,7 @@ const BRANCHES = [
 
 const Notifications = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [notifications, setNotifications] = useState(MOCK_NOTIFICATIONS);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
@@ -52,9 +54,20 @@ const Notifications = () => {
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <DashboardSidebar collapsed={false} onToggle={() => setMobileSidebarOpen(false)} />
+          </div>
+        </>
+      )}
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 pb-16 md:pb-0">
         <header className="sticky top-0 z-30 bg-[hsl(220_45%_8%)] border-b border-[hsl(216_44%_24%)] px-4 lg:px-6 h-14 flex items-center gap-4">
+          <button onClick={() => setMobileSidebarOpen(true)} className="md:hidden text-gray-400 hover:text-white">
+            <Menu size={22} />
+          </button>
           <h1 className="text-white text-lg font-bold">Notifications</h1>
           {unreadCount > 0 && (
             <span className="bg-[hsl(210_55%_45%)] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">{unreadCount}</span>
@@ -139,6 +152,8 @@ const Notifications = () => {
           <div className="h-8" />
         </main>
       </div>
+
+      <MobileBottomNav />
     </div>
   );
 };

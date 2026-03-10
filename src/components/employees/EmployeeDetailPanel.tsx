@@ -28,7 +28,7 @@ const EmployeeDetailPanel = ({ employee, onClose, onEdit }: Props) => {
       <div className="fixed inset-0 bg-black/50 z-40" onClick={onClose} />
 
       {/* Panel */}
-      <div className="fixed right-0 top-0 h-full w-full max-w-[500px] bg-[hsl(220_40%_11%)] z-50 overflow-y-auto border-l border-[hsl(216_44%_24%)] animate-in slide-in-from-right duration-300">
+      <div className="fixed right-0 top-0 h-full w-full max-w-full md:max-w-[500px] bg-[hsl(220_40%_11%)] z-50 overflow-y-auto border-l border-[hsl(216_44%_24%)] animate-in slide-in-from-right duration-300">
         {/* Header */}
         <div className="p-6 border-b border-[hsl(216_44%_24%)] flex items-start gap-4">
           <div className={`w-16 h-16 rounded-full flex items-center justify-center text-white font-bold text-xl shrink-0 ${roleAvatarBg[employee.role]}`}>
@@ -84,7 +84,7 @@ const EmployeeDetailPanel = ({ employee, onClose, onEdit }: Props) => {
         <div className="p-6 border-b border-[hsl(216_44%_24%)]">
           <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-3">Salary & Earnings</h3>
           <div className="bg-[hsl(219_38%_18%)] rounded-xl p-4 space-y-3">
-            <div className="grid grid-cols-3 gap-3 text-center">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
               <div>
                 <p className="text-[10px] text-gray-500">Base Salary</p>
                 <p className="text-white text-sm font-semibold tabular-nums">LKR {employee.salary.toLocaleString()}</p>

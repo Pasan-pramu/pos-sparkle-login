@@ -15,7 +15,7 @@ const CommissionSettingsPanel = ({ open, onClose }: Props) => {
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative w-full max-w-md bg-[hsl(220_40%_8%)] border-l border-[hsl(216_44%_24%)] h-full overflow-y-auto">
+      <div className="relative w-full max-w-full md:max-w-md bg-[hsl(220_40%_8%)] border-l border-[hsl(216_44%_24%)] h-full overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-white text-lg font-bold">Commission Settings</h2>

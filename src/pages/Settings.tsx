@@ -28,6 +28,7 @@ const menuItems = [
 
 const Settings = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("general");
 
   const renderSection = () => {
@@ -49,8 +50,16 @@ const Settings = () => {
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <DashboardSidebar collapsed={false} onToggle={() => setMobileSidebarOpen(false)} />
+          </div>
+        </>
+      )}
       <div className="flex-1 flex flex-col min-h-screen pb-16 md:pb-0">
-        <TopBar onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)} />
+        <TopBar onToggleSidebar={() => setMobileSidebarOpen(true)} />
         <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
           {/* Mobile: horizontal scroll tabs */}
           <div className="md:hidden flex gap-1 overflow-x-auto p-3 border-b border-[hsl(216_44%_24%)] bg-[hsl(220_40%_8%)] shrink-0">

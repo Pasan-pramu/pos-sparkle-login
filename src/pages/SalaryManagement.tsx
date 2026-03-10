@@ -2,10 +2,11 @@ import { useState, useMemo } from "react";
 import {
   ChevronLeft, ChevronRight, Download, DollarSign, Users, Gift, AlertCircle,
   UserCheck, Pencil, Plus, Minus, Check, X, Eye, CreditCard, MoreHorizontal,
-  History, FileText, ChevronDown, ChevronUp, Search, Banknote
+  History, FileText, ChevronDown, ChevronUp, Search, Banknote, Menu
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
+import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
 import { toast } from "@/hooks/use-toast";
 import {
   SALARY_EMPLOYEES, BONUS_HISTORY, SALARY_CHANGES, DEDUCTION_RECORDS, MONTHLY_NET_PAY,
@@ -30,6 +31,7 @@ const ROLE_COLORS: Record<string, { bg: string; text: string }> = {
 
 const SalaryManagement = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [monthIdx, setMonthIdx] = useState(5);
   const [year] = useState(2025);
   const [activeBranch, setActiveBranch] = useState("All");
@@ -175,14 +177,29 @@ const SalaryManagement = () => {
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <DashboardSidebar collapsed={false} onToggle={() => setMobileSidebarOpen(false)} />
+          </div>
+        </>
+      )}
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 pb-16 md:pb-0">
         {/* Top Bar */}
         <header className="sticky top-0 z-30 bg-[hsl(220_45%_8%)] border-b border-[hsl(216_44%_24%)] px-4 lg:px-6 py-3">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex-1 min-w-0">
-              <h1 className="text-white text-lg font-bold">Salary & Compensation</h1>
-              <p className="text-[hsl(215_20%_65%)] text-xs">Manage employee salaries, bonuses, and deductions</p>
+              <div className="flex items-center gap-3">
+                <button onClick={() => setMobileSidebarOpen(true)} className="md:hidden text-gray-400 hover:text-white">
+                  <Menu size={22} />
+                </button>
+                <div>
+                  <h1 className="text-white text-lg font-bold">Salary & Compensation</h1>
+                  <p className="text-[hsl(215_20%_65%)] text-xs">Manage employee salaries, bonuses, and deductions</p>
+                </div>
+              </div>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
@@ -695,6 +712,8 @@ const SalaryManagement = () => {
           </>
         )}
       </AnimatePresence>
+
+      <MobileBottomNav />
     </div>
   );
 };

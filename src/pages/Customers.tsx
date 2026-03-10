@@ -21,6 +21,7 @@ const getRelativeTime = (dateStr: string) => {
 
 const Customers = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [customers, setCustomers] = useState<CustomerData[]>(initialData);
   const [search, setSearch] = useState("");
   const [tierFilter, setTierFilter] = useState("All");
@@ -65,8 +66,16 @@ const Customers = () => {
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <DashboardSidebar collapsed={false} onToggle={() => setMobileSidebarOpen(false)} />
+          </div>
+        </>
+      )}
       <div className="flex-1 flex flex-col min-h-screen pb-16 md:pb-0">
-        <TopBar onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)} />
+        <TopBar onToggleSidebar={() => setMobileSidebarOpen(true)} />
         <main className="flex-1 p-4 lg:p-6 space-y-5 overflow-auto">
           {/* Header */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

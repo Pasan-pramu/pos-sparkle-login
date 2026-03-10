@@ -20,7 +20,7 @@ const StockTransfersTab = () => (
       <thead>
         <tr className="bg-[hsl(216_44%_18%)] text-gray-400 text-xs">
           <th className="text-left px-4 py-3">Transfer #</th>
-          <th className="text-left px-4 py-3">Date</th>
+          <th className="text-left px-4 py-3 hidden sm:table-cell">Date</th>
           <th className="text-left px-4 py-3">Route</th>
           <th className="text-center px-3 py-3 hidden md:table-cell">Products</th>
           <th className="text-center px-3 py-3 hidden md:table-cell">Qty</th>
@@ -32,7 +32,7 @@ const StockTransfersTab = () => (
         {stockTransfers.map((t, idx) => (
           <tr key={t.id} className={`${idx % 2 === 0 ? "bg-pos-card" : "bg-pos-bg"} hover:bg-[hsl(219_38%_16%)] transition-colors`}>
             <td className="px-4 py-3 text-white font-medium">{t.transferNo}</td>
-            <td className="px-4 py-3 text-gray-400">{t.date}</td>
+            <td className="px-4 py-3 text-gray-400 hidden sm:table-cell">{t.date}</td>
             <td className="px-4 py-3">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${branchBadge(t.from)}`}>{t.from}</span>

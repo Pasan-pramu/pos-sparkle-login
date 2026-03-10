@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import AccountantSidebar from "@/components/accountant/AccountantSidebar";
 import AccountantTopBar from "@/components/accountant/AccountantTopBar";
+import MobileBottomNav from "@/components/dashboard/MobileBottomNav";
 import {
   BRANCH_REVENUE_CHART, PAYMENT_METHOD_CHART, DAILY_REVENUE,
   PAYROLL_DATA, EXPENSES, AUDIT_LOG,
@@ -15,6 +16,7 @@ type DateRange = "Today" | "This Week" | "This Month" | "Custom";
 
 const AccountantDashboard = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [dateRange, setDateRange] = useState<DateRange>("This Month");
   const [selectedBranches, setSelectedBranches] = useState<string[]>(["Colombo", "Kandy", "Galle"]);
 
@@ -81,9 +83,21 @@ const AccountantDashboard = () => {
           onNavigateSection={handleNavigateSection}
         />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <AccountantSidebar
+              collapsed={false}
+              onToggle={() => setMobileSidebarOpen(false)}
+              onNavigateSection={handleNavigateSection}
+            />
+          </div>
+        </>
+      )}
 
-      <div className="flex-1 flex flex-col min-w-0">
-        <AccountantTopBar onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)} />
+      <div className="flex-1 flex flex-col min-w-0 pb-16 md:pb-0">
+        <AccountantTopBar onToggleSidebar={() => setMobileSidebarOpen(true)} />
 
         <main className="flex-1 overflow-y-auto p-4 lg:p-6 space-y-6">
           {/* Header */}
@@ -480,6 +494,8 @@ const AccountantDashboard = () => {
           <div className="h-8" />
         </main>
       </div>
+
+      <MobileBottomNav />
     </div>
   );
 };

@@ -160,8 +160,8 @@ const InvoiceSecuritySettings = () => {
                 <th className="text-left p-3 text-gray-300 font-medium">Date/Time</th>
                 <th className="text-left p-3 text-gray-300 font-medium">Admin</th>
                 <th className="text-left p-3 text-gray-300 font-medium">Invoice #</th>
-                <th className="text-left p-3 text-gray-300 font-medium">Branch</th>
-                <th className="text-left p-3 text-gray-300 font-medium">Reason</th>
+                <th className="text-left p-3 text-gray-300 font-medium hidden md:table-cell">Branch</th>
+                <th className="text-left p-3 text-gray-300 font-medium hidden sm:table-cell">Reason</th>
               </tr>
             </thead>
             <tbody>
@@ -170,13 +170,13 @@ const InvoiceSecuritySettings = () => {
                   <td className="p-3 text-pos-muted tabular-nums">{entry.date}</td>
                   <td className="p-3 text-white">{entry.admin}</td>
                   <td className="p-3 text-pos-accent font-mono">{entry.invoice}</td>
-                  <td className="p-3">
+                  <td className="p-3 hidden md:table-cell">
                     <span className="inline-flex items-center gap-1.5 text-[10px] px-2 py-0.5 rounded-full" style={{ backgroundColor: `${entry.branchColor}20`, color: entry.branchColor, border: `1px solid ${entry.branchColor}30` }}>
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: entry.branchColor }} />
                       {entry.branch}
                     </span>
                   </td>
-                  <td className="p-3 text-gray-300 max-w-[200px] truncate">{entry.reason}</td>
+                  <td className="p-3 text-gray-300 max-w-[200px] truncate hidden sm:table-cell">{entry.reason}</td>
                 </tr>
               ))}
             </tbody>

@@ -55,7 +55,7 @@ const NotificationPanel = ({ open, onClose }: Props) => {
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={{ type: "spring", damping: 30, stiffness: 300 }}
-        className="relative w-full max-w-[420px] bg-[hsl(220_40%_8%)] border-l border-[hsl(216_44%_24%)] h-full flex flex-col"
+        className="relative w-full max-w-full md:max-w-[420px] bg-[hsl(220_40%_8%)] border-l border-[hsl(216_44%_24%)] h-full flex flex-col"
       >
         {/* Header */}
         <div className="px-5 py-4 border-b border-[hsl(216_44%_24%)]">

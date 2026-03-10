@@ -29,6 +29,7 @@ const invoiceStatus: Record<string, string> = {
 
 const ManagerDashboard = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [approvals, setApprovals] = useState(discountApprovals);
 
@@ -56,9 +57,17 @@ const ManagerDashboard = () => {
       <div className="hidden md:block">
         <ManagerSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <ManagerSidebar collapsed={false} onToggle={() => setMobileSidebarOpen(false)} />
+          </div>
+        </>
+      )}
 
       <div className="flex-1 flex flex-col min-h-screen pb-16 md:pb-0">
-        <ManagerTopBar onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)} />
+        <ManagerTopBar onToggleSidebar={() => setMobileSidebarOpen(true)} />
 
         <main className="flex-1 p-4 lg:p-6 space-y-6 overflow-auto">
           {/* Header Greeting */}

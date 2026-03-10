@@ -19,6 +19,7 @@ const statusStyles: Record<string, { bg: string; text: string; label: string }> 
 
 const UserAccounts = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [roleFilter, setRoleFilter] = useState("All");
   const [branchFilter, setBranchFilter] = useState("All");
@@ -66,17 +67,17 @@ const UserAccounts = () => {
             </div>
           </div>
         </td>
-        <td className="py-3 px-4">
+        <td className="py-3 px-4 hidden sm:table-cell">
           <span className="text-[10px] px-2.5 py-1 rounded-full font-semibold" style={{ backgroundColor: `${roleColors[user.role]}20`, color: roleColors[user.role] }}>
             {user.role}
           </span>
         </td>
-        <td className="py-3 px-4">
+        <td className="py-3 px-4 hidden md:table-cell">
           <span className="text-[10px] px-2 py-0.5 rounded-full" style={{ backgroundColor: `${user.branchColor}15`, color: user.branchColor }}>
             {user.branch}
           </span>
         </td>
-        <td className="py-3 px-4 text-xs text-gray-400">
+        <td className="py-3 px-4 text-xs text-gray-400 hidden lg:table-cell">
           {user.lastLogin ? user.lastLogin : <span className="text-[#EF4444]">Never</span>}
         </td>
         <td className="py-3 px-4">
@@ -85,7 +86,7 @@ const UserAccounts = () => {
             {st.label}
           </span>
         </td>
-        <td className="py-3 px-4">
+        <td className="py-3 px-4 hidden md:table-cell">
           {user.twoFA ? <Shield size={14} className="text-[#22C55E]" /> : <ShieldOff size={14} className="text-gray-600" />}
         </td>
         <td className="py-3 px-4">
@@ -145,8 +146,16 @@ const UserAccounts = () => {
       <div className="hidden md:block">
         <DashboardSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       </div>
+      {mobileSidebarOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40 md:hidden" onClick={() => setMobileSidebarOpen(false)} />
+          <div className="fixed inset-y-0 left-0 z-50 md:hidden">
+            <DashboardSidebar collapsed={false} onToggle={() => setMobileSidebarOpen(false)} />
+          </div>
+        </>
+      )}
       <div className="flex-1 flex flex-col min-h-screen pb-16 md:pb-0">
-        <TopBar onToggleSidebar={() => setSidebarCollapsed(!sidebarCollapsed)} />
+        <TopBar onToggleSidebar={() => setMobileSidebarOpen(true)} />
         <main className="flex-1 p-4 lg:p-6 overflow-y-auto space-y-5">
           {/* Header */}
           <div>
@@ -204,12 +213,16 @@ const UserAccounts = () => {
           {/* Table View */}
           {viewMode === "table" && (
             <div className="overflow-x-auto rounded-xl border border-[hsl(216_44%_24%)]">
-              <table className="w-full text-sm min-w-[900px]">
+              <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-[hsl(216_44%_20%)]">
-                    {["User", "Role", "Branch", "Last Login", "Status", "2FA", "Actions"].map(h => (
-                      <th key={h} className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider">{h}</th>
-                    ))}
+                    <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider">User</th>
+                    <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider hidden sm:table-cell">Role</th>
+                    <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider hidden md:table-cell">Branch</th>
+                    <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider hidden lg:table-cell">Last Login</th>
+                    <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider">Status</th>
+                    <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider hidden md:table-cell">2FA</th>
+                    <th className="text-left py-3 px-4 text-gray-400 font-semibold text-xs uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
                 <tbody>{filtered.map(renderUserRow)}</tbody>
